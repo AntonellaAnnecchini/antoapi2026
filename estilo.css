@@ -1,0 +1,240 @@
+/* ===================================================
+   Catálogo Digital — estilo ficha de biblioteca
+   =================================================== */
+
+:root {
+  --tinta: #10203A;
+  --tinta-suave: #1B3358;
+  --oro: #C89B3C;
+  --oro-suave: #E4C878;
+  --papel: #FBF8F1;
+  --papel-sombra: #EFE9DA;
+  --texto: #23293A;
+  --texto-tenue: #6B7280;
+  --verde: #5C7A66;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--tinta);
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(200, 155, 60, 0.12), transparent 45%),
+    radial-gradient(circle at 90% 10%, rgba(92, 122, 102, 0.15), transparent 40%);
+  font-family: "Inter", sans-serif;
+  color: var(--texto);
+}
+
+/* ---------- Cabecera ---------- */
+
+.cabecera {
+  text-align: center;
+  padding: 56px 20px 40px;
+  color: var(--papel);
+}
+
+.eyebrow {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--oro-suave);
+  margin: 0 0 10px;
+}
+
+.cabecera h1 {
+  font-family: "Fraunces", serif;
+  font-weight: 600;
+  font-size: clamp(36px, 6vw, 56px);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.subtitulo {
+  font-size: 15px;
+  color: rgba(251, 248, 241, 0.7);
+  margin: 12px 0 32px;
+}
+
+.cabecera::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 2px;
+  background: var(--oro);
+  margin: 0 auto 32px;
+}
+
+/* ---------- Botones tipo "pestaña de fichero" ---------- */
+
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  font-family: "Inter", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--papel);
+  background-color: rgba(251, 248, 241, 0.06);
+  border: 1px solid rgba(251, 248, 241, 0.25);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.icono {
+  font-size: 16px;
+}
+
+button:hover {
+  background-color: var(--oro);
+  border-color: var(--oro);
+  color: var(--tinta);
+  transform: translateY(-1px);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--oro-suave);
+  outline-offset: 3px;
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* ---------- Grilla de fichas ---------- */
+
+#contenedor {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px;
+  padding: 10px 24px 70px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Cada tarjeta es una "ficha catalográfica" */
+.tarjeta {
+  position: relative;
+  counter-increment: ficha;
+  width: 230px;
+  background-color: var(--papel);
+  border-radius: 4px;
+  padding: 18px 18px 20px;
+  box-shadow: 0 14px 30px rgba(8, 15, 30, 0.35);
+  border-top: 3px dashed var(--oro);
+  animation: aparecer 0.35s ease both;
+}
+
+/* Número de ficha autogenerado, sin tocar el JS */
+.tarjeta::before {
+  content: "Ficha N° " counter(ficha, decimal-leading-zero);
+  position: absolute;
+  top: -11px;
+  right: 14px;
+  background: var(--tinta);
+  color: var(--oro-suave);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  padding: 3px 8px;
+  border-radius: 3px;
+}
+
+.tarjeta:hover {
+  transform: translateY(-4px) rotate(-0.4deg);
+}
+
+.tarjeta img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 3px;
+  display: block;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.tarjeta h3 {
+  font-family: "Fraunces", serif;
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.25;
+  margin: 0 0 10px;
+  color: var(--texto);
+}
+
+/* Las 3 líneas de metadatos (autor / año / editorial) */
+.tarjeta p {
+  margin: 0;
+}
+
+.tarjeta p:nth-of-type(1),
+.tarjeta p:nth-of-type(2),
+.tarjeta p:nth-of-type(3) {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  color: var(--texto-tenue);
+  letter-spacing: 0.02em;
+  margin-bottom: 3px;
+}
+
+.tarjeta p:nth-of-type(1) strong,
+.tarjeta p:nth-of-type(2) strong,
+.tarjeta p:nth-of-type(3) strong {
+  color: var(--verde);
+  font-weight: 600;
+}
+
+/* La descripción, última línea de texto */
+.tarjeta p:nth-of-type(4) {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--papel-sombra);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--texto);
+  font-style: italic;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta,
+  button {
+    animation: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .cabecera {
+    padding: 40px 16px 28px;
+  }
+  button {
+    padding: 10px 18px;
+    font-size: 14px;
+  }
+}
